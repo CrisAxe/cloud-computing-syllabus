@@ -1,0 +1,44 @@
+# Secrets
+.env
+*.pem
+*.key
+kubeconfig*
+
+# Terraform: the lock file is committed, the state and the plugins are not
+.terraform/
+*.tfstate
+*.tfstate.*
+terraform.tfstate.d/
+crash.log
+*.tfplan
+
+# Trivy cache
+.cache/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+*.egg-info/
+
+# Node
+node_modules/
+.next/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Go
+/app/worker/bin/
+coverage.out
+
+# OS and editors
+.DS_Store
+.idea/
+.vscode/
+
+# Output of the session 09 tutorial
+sessions/09-workspaces/out/

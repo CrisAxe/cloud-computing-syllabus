@@ -1,0 +1,24 @@
+# Session 03 tutorial: vote and Redis with Docker Compose.
+# Run from this folder:  docker compose up -d --build
+name: tutorial03
+
+services:
+  redis:
+    image: redis:8.8.4-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  vote:
+    build:
+      context: ../../app/vote
+      dockerfile: ../../sessions/01-dockerfile/Dockerfile
+    environment:
+      REDIS_HOST: redis
+    ports:
+      - "5000:8080"
+    depends_on:
+      redis:
+        condition: service_healthy

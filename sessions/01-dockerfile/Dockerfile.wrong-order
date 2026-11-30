@@ -1,0 +1,12 @@
+# The same image with the instructions in the wrong order. Any change to the
+# code invalidates the COPY layer, and pip install runs again on every build.
+#   docker build -t vote:wrong-order -f sessions/01-dockerfile/Dockerfile.wrong-order app/vote
+FROM python:3.14-slim
+
+WORKDIR /app
+COPY . .
+RUN pip install --no-cache-dir -r requirements.txt
+
+ENV REDIS_HOST=redis
+EXPOSE 8080
+CMD ["uvicorn", "vote.main:app", "--host", "0.0.0.0", "--port", "8080", "--workers", "2"]

@@ -1,0 +1,18 @@
+# Session 02 tutorial: a deliberately bad Dockerfile for the result service.
+# Do not copy it. It is the starting point of the demonstration:
+# - a full, old base image (Node 20 reached end of life in April 2026);
+# - no USER, so the process runs as root;
+# - no .dockerignore, so COPY . . sends everything in the folder, secrets included;
+# - a single stage, so the image keeps the whole source, the dev dependencies and the build cache.
+#
+#   cp sessions/02-image-security/example-secrets.env app/result/.env
+#   docker build -t result:bad -f sessions/02-image-security/Dockerfile.bad app/result
+FROM node:20
+
+WORKDIR /app
+COPY . .
+RUN npm ci && npm run build
+
+ENV PORT=8080
+EXPOSE 8080
+CMD ["npm", "start"]
