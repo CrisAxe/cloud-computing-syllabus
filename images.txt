@@ -1,0 +1,19 @@
+# Images the cluster needs, loaded into minikube by scripts/load-images.sh.
+# Each minikube node has its own container runtime, so an image pulled by the
+# Docker of the devcontainer does not reach the Pods until it is loaded.
+# One image per line. Lines starting with # are ignored.
+
+# Services of the voting app that use official images
+postgres:18.6-alpine
+redis:8.8.4-alpine
+
+# Tutorials and test Pods (kubectl run)
+nginx:1.30.6-alpine
+nginx:1.31.8-alpine
+curlimages/curl:8.23.0
+
+# Envoy Gateway (session 06 and 10). The trainer confirms these tags against
+# the chart version before session 06.
+docker.io/envoyproxy/gateway:v1.9.3
+# TODO before session 06: the envoyproxy/envoy image that chart v1.9.3 deploys
+# (helm show values oci://docker.io/envoyproxy/gateway-helm --version v1.9.3)

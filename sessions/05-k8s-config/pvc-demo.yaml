@@ -1,0 +1,29 @@
+# Session 05 tutorial: a PersistentVolumeClaim and a Pod that writes to it.
+# Delete the Pod, create it again, and the file is still there.
+#   kubectl apply -f sessions/05-k8s-config/pvc-demo.yaml
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: demo-data
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 100Mi
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: writer
+spec:
+  containers:
+    - name: writer
+      image: curlimages/curl:8.23.0
+      command: ["sh", "-c", "date >> /data/log.txt; cat /data/log.txt; sleep 3600"]
+      volumeMounts:
+        - name: data
+          mountPath: /data
+  volumes:
+    - name: data
+      persistentVolumeClaim:
+        claimName: demo-data
